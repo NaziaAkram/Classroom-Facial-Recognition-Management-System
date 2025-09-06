@@ -20,7 +20,7 @@ class Developer:
         title_lbl.place(x=0, y=0, width=1350, height=45)
 
         #put image as heading/top
-        img_top=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\developer.jpg")
+        img_top=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\developer.jpg")
         img_top=img_top.resize((1350, 700), Image.Resampling.LANCZOS)
         self.photoimg_top=ImageTk.PhotoImage(img_top)
 

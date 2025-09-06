@@ -25,7 +25,7 @@ class Attendance:
         self.var_atten_attendance=StringVar()
 
         # here i put first image 
-        img=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\first_top_attendance_img.jpeg")
+        img=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\first_top_attendance_img.jpeg")
         img=img.resize((687, 200), Image.Resampling.LANCZOS)
         self.photoimg=ImageTk.PhotoImage(img)
 
@@ -33,7 +33,7 @@ class Attendance:
         f_lbl.place(x=0,y=0,width=687,height=200)
 
         # here i put second image
-        img1=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\second_top_attendance_img.jpeg")
+        img1=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\second_top_attendance_img.jpeg")
         img1=img1.resize((687, 200), Image.Resampling.LANCZOS)
         self.photoimg1=ImageTk.PhotoImage(img1)
 
@@ -41,7 +41,7 @@ class Attendance:
         f_lbl.place(x=687,y=0,width=687,height=200)
 
         # here i put overall bg image on screen
-        img3=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\background.png")
+        img3=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\background.png")
         img3=img3.resize((1375, 790), Image.Resampling.LANCZOS)
         self.photoimg3=ImageTk.PhotoImage(img3)
 
@@ -61,7 +61,7 @@ class Attendance:
         Left_frame.place(x=30, y=1, width="630", height="440")
 
         #put image as heading inside left frame
-        img_left=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student_left_frame_img.jpg")
+        img_left=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student_left_frame_img.jpg")
         img_left=img_left.resize((630, 130), Image.Resampling.LANCZOS)
         self.photoimg_left=ImageTk.PhotoImage(img_left)
 
@@ -243,7 +243,7 @@ class Attendance:
 
         ]
 
-        file_path = r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\nazia.csv"
+        file_path = r"E:\Python Project\Classroom Facial Recognition system\nazia.csv"
     
     # Read the existing file to avoid duplicate entries
         with open(file_path, "r+", newline="\n") as f:
@@ -281,15 +281,6 @@ class Attendance:
         self.var_atten_date.set("")
         self.var_atten_attendance.set("")
     
-
-
-
-
-
-
-
-
-
 
 
 

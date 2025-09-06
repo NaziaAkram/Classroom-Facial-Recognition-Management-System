@@ -6,10 +6,9 @@ from student import Student
 from train import Train
 from face_recognition import Face_Recognition
 from tkinter import Toplevel
-import os
+import os # we used it becz we want to access images in directory
 from attendance import Attendance
 from developer import Developer
-
 
 
 class Face_Recognition_System:  # declare class name
@@ -19,7 +18,7 @@ class Face_Recognition_System:  # declare class name
         self.root.title("Facial Recognition System")  # define screen title
 
        # here i put first image of FR on screen
-        img=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\FR.jpeg")
+        img=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\FR.jpeg")
         img=img.resize((450, 130), Image.Resampling.LANCZOS)
         self.photoimg=ImageTk.PhotoImage(img)
 
@@ -27,7 +26,7 @@ class Face_Recognition_System:  # declare class name
         f_lb.place(x=0,y=0,width=450,height=130)
 
         # here i put second image of FR on screen
-        img1=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\FR1_main.jpeg")
+        img1=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\FR1_main.jpeg")
         img1=img1.resize((450, 130), Image.Resampling.LANCZOS)
         self.photoimg1=ImageTk.PhotoImage(img1)
 
@@ -35,7 +34,7 @@ class Face_Recognition_System:  # declare class name
         f_lbl.place(x=450,y=0,width=450,height=130)
 
         # here i put third image of Pakistan on screen
-        img2=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\FR2_main.jpg")
+        img2=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\FR2_main.jpg")
         img2=img2.resize((450, 130), Image.Resampling.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -43,7 +42,7 @@ class Face_Recognition_System:  # declare class name
         f_lbl.place(x=900,y=0,width=450,height=130)
 
         # here i put overall bg image on screen
-        img3=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\background.png")
+        img3=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\background.png")
         img3=img3.resize((1350, 790), Image.Resampling.LANCZOS)
         self.photoimg3=ImageTk.PhotoImage(img3)
 
@@ -55,7 +54,7 @@ class Face_Recognition_System:  # declare class name
         title_lbl.place(x=0, y=0, width=1350, height=45)
 
         # here i put student button on screen
-        img4=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\students_img.jpeg")
+        img4=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\students_img.jpeg")
         img4=img4.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg4=ImageTk.PhotoImage(img4)
         # i shown std image in the form of button
@@ -66,7 +65,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=100, y=260, width=220, height=45)
 
         # here i put detect face button on screen
-        img5=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\face detector.jpeg")
+        img5=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\face detector.jpeg")
         img5=img5.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg5=ImageTk.PhotoImage(img5)
         # i shown std face detector in the form of button
@@ -77,7 +76,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=400, y=260, width=220, height=45)
 
         # here i put attendance button on screen
-        img6=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\attendance.jpeg")
+        img6=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\attendance.jpeg")
         img6=img6.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg6=ImageTk.PhotoImage(img6)
         # i shown attendance image in the form of button
@@ -88,7 +87,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=700, y=260, width=220, height=45)
 
         # here i put Help desk button on screen
-        img7=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\help_desk.jpeg")
+        img7=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\help_desk.jpeg")
         img7=img7.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg7=ImageTk.PhotoImage(img7)
         # i shown help desk image in the form of button
@@ -99,7 +98,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=1000, y=260, width=220, height=45)
 
         # here i put Train Data button on screen
-        img8=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\train_data.jpeg")
+        img8=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\train_data.jpeg")
         img8=img8.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg8=ImageTk.PhotoImage(img8)
         # i shown train data image in the form of button
@@ -110,7 +109,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=100, y=480, width=220, height=45)
 
         # here i put photos Data button on screen
-        img9=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\photos.png")
+        img9=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\photos.png")
         img9=img9.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg9=ImageTk.PhotoImage(img9)
         # i shown photos data image in the form of button
@@ -121,7 +120,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=400, y=480, width=220, height=45)
 
         # here i put Developer button on screen
-        img10=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\developer.jpg")
+        img10=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\developer.jpg")
         img10=img10.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg10=ImageTk.PhotoImage(img10)
         # i shown developer data image in the form of button
@@ -132,7 +131,7 @@ class Face_Recognition_System:  # declare class name
         b1_1.place(x=700, y=480, width=220, height=45)
 
         # here i put Exit button on screen
-        img11=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\exit.png")
+        img11=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\exit.png")
         img11=img11.resize((220, 180), Image.Resampling.LANCZOS)
         self.photoimg11=ImageTk.PhotoImage(img11)
         # i shown exit image in the form of button
@@ -150,7 +149,7 @@ class Face_Recognition_System:  # declare class name
 
 #=================here i make a function that will call in photos button to move on photos folder=====
     def open_img(self):
-        os.startfile(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\data")  # here i call os using startfile function to access photosfolder
+        os.startfile(r"E:\Python Project\Classroom Facial Recognition system\data")  # here i call os using startfile function to access photosfolder
 
     # this function will call the train class
     def train_data(self):

@@ -34,7 +34,7 @@ class Student:  # declare class name
         self.var_search_combo_value=StringVar()
 
         # here i put first left image of dalian on screen
-        img=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student_left_img.png")
+        img=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student_left_img.png")
         img=img.resize((500, 130), Image.Resampling.LANCZOS)
         self.photoimg=ImageTk.PhotoImage(img)
 
@@ -42,7 +42,7 @@ class Student:  # declare class name
         f_lbl.place(x=0,y=0,width=500,height=130)
 
         # here i put middle image of FR on screen
-        img1=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student_middle_img.jpeg")
+        img1=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student_middle_img.jpeg")
         img1=img1.resize((500, 130), Image.Resampling.LANCZOS)
         self.photoimg1=ImageTk.PhotoImage(img1)
 
@@ -50,7 +50,7 @@ class Student:  # declare class name
         f_lbl.place(x=500,y=0,width=500,height=130)
 
         # here i put Third image of Pakistan on screen
-        img2=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student_right_img.jpeg")
+        img2=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student_right_img.jpeg")
         img2=img2.resize((500, 130), Image.Resampling.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -58,7 +58,7 @@ class Student:  # declare class name
         f_lbl.place(x=1000,y=0,width=500,height=130)
 
         # here i put overall bg image on screen
-        img3=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\background.png")
+        img3=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\background.png")
         img3=img3.resize((1350, 790), Image.Resampling.LANCZOS)
         self.photoimg3=ImageTk.PhotoImage(img3)
 
@@ -78,7 +78,7 @@ class Student:  # declare class name
         Left_frame.place(x=20, y=1, width="630", height="490")
 
         #put image as heading inside left frame
-        img_left=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student_left_frame_img.jpg")
+        img_left=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student_left_frame_img.jpg")
         img_left=img_left.resize((630, 130), Image.Resampling.LANCZOS)
         self.photoimg_left=ImageTk.PhotoImage(img_left)
 
@@ -149,7 +149,7 @@ class Student:  # declare class name
         student_name_label=Label(class_student_frame,text="Name:", font=("times new roman", 12, "bold"), bg="white")
         student_name_label.grid(row=0, column=2, padx=15,pady=5, sticky=W)
 
-        #show student id entry
+        #show student name entry
         studentName_entry=ttk.Entry(class_student_frame, textvariable=self.var_std_name,width="20", font=("times new roman", 12, "bold"))
         studentName_entry.grid(row=0, column=3, padx=0, pady=5,sticky=W)
 
@@ -255,7 +255,7 @@ class Student:  # declare class name
         Right_frame.place(x=660, y=1, width="650", height="490")
 
         #put image as heading inside right frame
-        img_right=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\student.jpeg")
+        img_right=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\student.jpeg")
         img_right=img_right.resize((650, 130), Image.Resampling.LANCZOS)
         self.photoimg_right=ImageTk.PhotoImage(img_right)
 
@@ -331,7 +331,7 @@ class Student:  # declare class name
             messagebox.showerror("Error", "All fields are required", parent=self.root)
         else:
             try:
-                 conn=mysql.connector.connect(host="localhost",username="root", password="root", database="facial_recognition")
+                 conn=mysql.connector.connect(host="localhost",username="root", password="root", database="face_recognizer")
                  my_cursor=conn.cursor()
                  my_cursor.execute("insert into student values(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (
                                                                                                             self.var_dep.get(),
@@ -361,7 +361,7 @@ class Student:  # declare class name
 
 #===========fetch data============
     def fetch_data(self):
-        conn=mysql.connector.connect(host="localhost", username="root", password="root",database="facial_recognition")
+        conn=mysql.connector.connect(host="localhost", username="root", password="root",database="face_recognizer")
         my_cursor=conn.cursor()
         my_cursor.execute("Select * from student")
         data=my_cursor.fetchall()
@@ -369,14 +369,24 @@ class Student:  # declare class name
             self.student_table.delete(*self.student_table.get_children())
             for i in data:
                 self.student_table.insert("", END, values=i)
-            conn.commit()
+            
         conn.close()
 
 #===============cursor data==========
     def get_cursor(self, event=""):
-        cursor_focus=self.student_table.focus()
-        content=self.student_table.item(cursor_focus)
-        data=content["values"]
+        cursor_focus = self.student_table.focus()
+        if cursor_focus == "":
+           print("No row selected.")
+           return  # Exit the function if no row is selected.
+    
+        content = self.student_table.item(cursor_focus)
+        data = content["values"]
+    
+        if not data:
+           print("No data in selected row.")
+           return  # Exit if the selected row doesn't contain any data.
+    
+        print(f"Data: {data}")  # Debug print to check the data
 
         self.var_dep.set(data[0])
         self.var_course.set(data[1])
@@ -393,6 +403,7 @@ class Student:  # declare class name
         self.var_address.set(data[12])
         self.var_teacher.set(data[13])
         self.var_radio1.set(data[14])
+        
     #==========update data function======
     def update_data(self):
         if self.var_dep.get()=="Select Department" or self.var_std_name.get()=="" or self.var_std_id.get()=="":
@@ -402,9 +413,9 @@ class Student:  # declare class name
             try:
                 Update=messagebox.askyesno("Update", "Do you want to update this student details", parent=self.root)
                 if Update>0:
-                    conn=mysql.connector.connect(host="localhost", username="root", password="root",database="facial_recognition")
+                    conn=mysql.connector.connect(host="localhost", username="root", password="root",database="face_recognizer")
                     my_cursor=conn.cursor()
-                    my_cursor.execute("update student set Dept=%s,Course=%s,Year=%s,Semester=%s,Name=%s,Division=%s,Roll=%s,Gender=%s,Dob=%s,Email=%s, Phone=%s,Address=%s, Teacher=%s, photosample=%s where Student_id=%s",(
+                    my_cursor.execute("update student set Dep=%s,course=%s,Year=%s,Semester=%s,Name=%s,Division=%s,Roll=%s,Gender=%s,Dob=%s,Email=%s, Phone=%s,Address=%s, Teacher=%s, photosample=%s where Student_id=%s",(
                                                                                                                                                                                                         
                                                                                                                                                                                     self.var_dep.get(),
                                                                                                                                                                                     self.var_course.get(),
@@ -433,27 +444,34 @@ class Student:  # declare class name
                 messagebox.showerror("Error", f"Due to: {str(es)}", parent=self.root)
     
     #=============delete data============
+    
     def delete_data(self):
-        if self.var_std_id.get()=="":
-            messagebox.showerror("Error", "Student id must be required", parent=self.root)
+        if self.var_std_id.get() == "":
+           messagebox.showerror("Error", "Student ID must be required", parent=self.root)
         else:
             try:
-                delete=messagebox.askyesno("Student delete Page","Do you want to delete this student", parent=self.root)
-                if delete>0:
-                    conn=mysql.connector.connect(host="localhost", username="root", password="root",database="facial_recognition")
-                    my_cursor=conn.cursor()
-                    sql="delete from student where Student_id=%s"
-                    val=(self.var_std_id.get(),)
-                    my_cursor.execute(sql,val)
-                else:
-                    if not delete:
-                        return
-                conn.commit()
-                self.fetch_data()
+               delete = messagebox.askyesno("Student Delete Page", "Do you want to delete this student?", parent=self.root)
+               if delete:  # True means Yes, so proceed with deletion
+                conn = mysql.connector.connect(host="localhost", username="root", password="root", database="face_recognizer")
+                my_cursor = conn.cursor()
+                
+                # Query to delete the student from the database
+                sql = "DELETE FROM student WHERE Student_id=%s"
+                val = (self.var_std_id.get(),)
+                my_cursor.execute(sql, val)
+                conn.commit()  # Commit changes to the database
+                
+                # Show success message
+                messagebox.showinfo("Deleted", "Successfully deleted student details", parent=self.root)
+                # Call fetch_data() method to update the table after deletion
+                print(self.fetch_data()) # Ensure this method reloads data from the database
                 conn.close()
-                messagebox.showinfo("Deleted", "Sucessfully deleted student details",parent=self.root)
+               else:
+                    return  # Do nothing if the user clicked "No"
+        
             except Exception as es:
                 messagebox.showerror("Error", f"Due to: {str(es)}", parent=self.root)
+    
     #============reset data==============
     def reset_data(self):
 
@@ -480,14 +498,14 @@ class Student:  # declare class name
 
         else:
             try:
-                conn=mysql.connector.connect(host="localhost", username="root", password="root",database="facial_recognition")
+                conn=mysql.connector.connect(host="localhost", username="root", password="root",database="face_recognizer")
                 my_cursor=conn.cursor()
                 my_cursor.execute("select * from student")
                 myresult=my_cursor.fetchall()
                 id=0
                 for x in myresult:
                     id+=1
-                my_cursor.execute("update student set Dept=%s,Course=%s,Year=%s,Semester=%s,Name=%s,Division=%s,Roll=%s,Gender=%s,Dob=%s,Email=%s, Phone=%s,Address=%s, Teacher=%s, photosample=%s where Student_id=%s",(
+                my_cursor.execute("update student set Dep=%s,course=%s,Year=%s,Semester=%s,Name=%s,Division=%s,Roll=%s,Gender=%s,Dob=%s,Email=%s, Phone=%s,Address=%s, Teacher=%s, photosample=%s where student_id=%s",(
                                                                                                                                                                                                         
                                                                                                                                                                                     self.var_dep.get(),
                                                                                                                                                                                     self.var_course.get(),
@@ -511,7 +529,7 @@ class Student:  # declare class name
                 conn.close()
 
                 # Load the face frontal data using OpenCV
-                face_classifier = cv2.CascadeClassifier(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\haarcascade_frontalface_default.xml")
+                face_classifier = cv2.CascadeClassifier(r"E:\Python Project\Classroom Facial Recognition system\haarcascade_frontalface_default.xml")
 
             # Define face cropping function
                 def face_cropped(img):
@@ -540,7 +558,7 @@ class Student:  # declare class name
                     img_id += 1
                     face = cv2.resize(face, (450, 450))
                     face = cv2.cvtColor(face, cv2.COLOR_BGR2GRAY)
-                    file_name_path = r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\data\user."+str(id)+"."+str(img_id)+".jpg"
+                    file_name_path = r"E:\Python Project\Classroom Facial Recognition system\data\user."+str(id)+"."+str(img_id)+".jpg"
                     cv2.imwrite(file_name_path, face)
                     cv2.putText(face, str(img_id), (50, 50), cv2.FONT_HERSHEY_COMPLEX, 2, (0, 255, 0), 2)
                     cv2.imshow("Cropped face", face)
@@ -561,7 +579,7 @@ class Student:  # declare class name
     def search_btn(self):
         search_by=self.var_search_combo_value.get()
         search_value=self.var_search_value.get()
-        conn=mysql.connector.connect(host="localhost", username="root", password="root",database="facial_recognition")
+        conn=mysql.connector.connect(host="localhost", username="root", password="root",database="face_recognizer")
         my_cursor=conn.cursor()
 
         if search_by == "Roll_No" and search_value != "":

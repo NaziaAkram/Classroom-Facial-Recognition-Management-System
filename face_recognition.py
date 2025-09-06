@@ -20,7 +20,7 @@ class Face_Recognition:
         title_lbl.place(x=0, y=0, width=1350, height=45)
 
         #put image as left img in screen
-        img_left=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\face recognition_left.jpg")
+        img_left=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\face recognition_left.jpg")
         img_left=img_left.resize((600, 650), Image.Resampling.LANCZOS)
         self.photoimg_left=ImageTk.PhotoImage(img_left)
 
@@ -28,7 +28,7 @@ class Face_Recognition:
         f_lbl.place(x=0,y=45,width=600,height=650)
 
         #put image as right img in screen
-        img_right=Image.open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\FR_images\facial_recognition_right.jpg")
+        img_right=Image.open(r"E:\Python Project\Classroom Facial Recognition system\FR_images\facial_recognition_right.jpg")
         img_right=img_right.resize((750, 650), Image.Resampling.LANCZOS)
         self.photoimg_right=ImageTk.PhotoImage(img_right)
 
@@ -40,7 +40,7 @@ class Face_Recognition:
         FR_btn.place(x=285, y=570, width=170, height=40)
     #===============attendance==================
     def mark_attendance(self,i,r,n,d):
-        with open(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\nazia.csv","r+",newline="\n") as f:
+        with open(r"E:\Python Project\Classroom Facial Recognition system\nazia.csv","r+",newline="\n") as f:
             myDataList = f.readlines()
             name_list=[]
 
@@ -70,28 +70,28 @@ class Face_Recognition:
                 print("Id",id)
                 try:
                 # here i create database connection
-                  conn=mysql.connector.connect(host="localhost",username="root", password="root", database="facial_recognition")
+                  conn=mysql.connector.connect(host="localhost",username="root", password="root", database="face_recognizer")
                   my_cursor=conn.cursor()
 
                 # here i fetch Name from database
-                  my_cursor.execute("SELECT Name FROM student WHERE Student_id=%s", (str(id),))
+                  my_cursor.execute("SELECT Name FROM student WHERE student_id=%s", (str(id),))
                   n = my_cursor.fetchone()
                   n = "+".join(n) if n else "Unknown"  # Ensure `n` is not None
                   
 
                   # here i fetch Roll number from db
                   # Fetch Roll number from db
-                  my_cursor.execute("SELECT Roll FROM student WHERE Student_id=%s", (str(id),))
+                  my_cursor.execute("SELECT Roll FROM student WHERE student_id=%s", (str(id),))
                   r = my_cursor.fetchone()
                   r = "+".join(r) if r else "Unknown"  # Ensure `r` is not None
 
                   # here i fetch Department from db
-                  my_cursor.execute("SELECT Dept FROM student WHERE Student_id=%s", (str(id),))
+                  my_cursor.execute("SELECT Dep FROM student WHERE student_id=%s", (str(id),))
                   d = my_cursor.fetchone()
                   d = "+".join(d) if d else "Unknown"  # Ensure `d` is not None
 
                   # here i fetch student_id from db
-                  my_cursor.execute("SELECT Student_id FROM student WHERE Student_id=%s", (str(id),))
+                  my_cursor.execute("SELECT student_id FROM student WHERE student_id=%s", (str(id),))
                   i = my_cursor.fetchone()
                   i = "+".join(i) if i else "Unknown"  # Ensure `i` is not None
 
@@ -123,9 +123,9 @@ class Face_Recognition:
         def recognize(img, clf,faceCascade):
             coord=draw_boundary(img,faceCascade,1.1,10,(255,25,255),"Face",clf)
             return img
-        faceCascade=cv2.CascadeClassifier(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\haarcascade_frontalface_default.xml") 
+        faceCascade=cv2.CascadeClassifier(r"E:\Python Project\Classroom Facial Recognition system\haarcascade_frontalface_default.xml") 
         clf=cv2.face.LBPHFaceRecognizer_create()
-        clf.read(r"C:\Users\Administrator\OneDrive\Classroom Facial Recognition system\classifier.xml")
+        clf.read(r"E:\Python Project\Classroom Facial Recognition system\classifier.xml")
 
         video_cap=cv2.VideoCapture(0)
         while True:
@@ -137,7 +137,6 @@ class Face_Recognition:
                 break
         video_cap.release()
         cv2.destroyAllWindows()
-
 
 
 if __name__ == "__main__":
